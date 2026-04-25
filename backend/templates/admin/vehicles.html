@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h3>Транспорт</h3>
+  {% include "admin/_nav.html" %}
+  <div class="table-responsive bg-white rounded shadow-sm mt-3">
+    <table class="table mb-0 align-middle">
+      <thead><tr><th>#</th><th>Тип</th><th>Название</th><th>Марка</th><th>Цена</th><th>Владелец</th><th></th></tr></thead>
+      <tbody>
+        {% for v in items %}
+          <tr>
+            <td>{{ v.id }}</td>
+            <td>{{ TYPE_LABEL_SINGULAR[v.type] }}</td>
+            <td><a href="{{ url_for('views.vehicle', vid=v.id) }}">{{ v.title }}</a></td>
+            <td>{{ v.brand }}</td>
+            <td>{{ v.price_per_day }} сом</td>
+            <td>{{ v.owner.name }}</td>
+            <td>
+              <form method="post" action="{{ url_for('admin.delete_vehicle', vid=v.id) }}" onsubmit="return confirm('Удалить?')">
+                <button class="btn btn-sm btn-outline-danger">Удалить</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

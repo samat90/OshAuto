@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="bg-white p-4 rounded shadow-sm">
+        <h4 class="mb-3">Добавить транспорт</h4>
+        <form method="post">
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label class="form-label">Тип *</label>
+              <select name="type" class="form-select" required>
+                <option value="car">Легковой автомобиль</option>
+                <option value="moto">Мотоцикл</option>
+                <option value="truck">Грузовой</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Марка *</label>
+              <input name="brand" class="form-control" required placeholder="Toyota">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Название *</label>
+              <input name="title" class="form-control" required placeholder="Toyota Camry XV70">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Год</label>
+              <input name="year" type="number" class="form-control" placeholder="2022">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Цена за сутки (сом) *</label>
+              <input name="price_per_day" type="number" class="form-control" required placeholder="3500">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Город</label>
+              <input class="form-control" value="Ош" disabled>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Ссылка на изображение</label>
+              <input name="image_url" class="form-control" placeholder="https://...">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Описание</label>
+              <textarea name="description" class="form-control" rows="3"></textarea>
+            </div>
+          </div>
+          <button class="btn btn-primary mt-3 w-100">Добавить</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

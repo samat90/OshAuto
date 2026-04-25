@@ -1,0 +1,99 @@
+:root {
+  --primary: #d62828;
+  --dark: #1b1b1f;
+  --accent: #f77f00;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #f6f7fb;
+  color: #1b1b1f;
+}
+
+.navbar-brand b { color: var(--primary); }
+
+.hero {
+  background: linear-gradient(135deg, #1b1b1f 0%, #2d2d35 100%);
+  color: #fff;
+  padding: 80px 0;
+  border-radius: 0 0 24px 24px;
+  margin-bottom: 32px;
+}
+.hero h1 { font-weight: 700; font-size: 2.6rem; }
+.hero .lead { color: #d8d8da; }
+.hero .badge-city {
+  background: var(--accent);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.vehicle-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,.06);
+  transition: transform .2s, box-shadow .2s;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.vehicle-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+.vehicle-card .img-wrap {
+  background: #eef0f5;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.vehicle-card img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.vehicle-card .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+.vehicle-card .price { color: var(--primary); font-weight: 700; font-size: 1.2rem; }
+.vehicle-card .meta { color: #6c757d; font-size: 0.85rem; }
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover { background: #b51e1e; border-color: #b51e1e; }
+
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+}
+.btn-accent:hover { background: #e07000; color: #fff; }
+
+.stat-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  text-align: center;
+}
+.stat-card .num { font-size: 2.4rem; font-weight: 700; color: var(--primary); }
+.stat-card .lbl { color: #6c757d; }
+
+footer {
+  background: var(--dark);
+  color: #d8d8da;
+  padding: 40px 0;
+  margin-top: 64px;
+}
+footer a { color: #fff; text-decoration: none; }
+
+.rating-stars { color: var(--accent); }
+
+.filter-bar {
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+}

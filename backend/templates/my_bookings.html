@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h3 class="mb-3">Мои брони</h3>
+  {% if bookings %}
+    <div class="table-responsive bg-white rounded shadow-sm">
+      <table class="table mb-0 align-middle">
+        <thead><tr><th>#</th><th>Транспорт</th><th>Период</th><th>Дней</th><th>Сумма</th><th>Статус</th><th></th></tr></thead>
+        <tbody>
+          {% for b in bookings %}
+            <tr>
+              <td>{{ b.id }}</td>
+              <td><a href="{{ url_for('views.vehicle', vid=b.vehicle.id) }}">{{ b.vehicle.title }}</a></td>
+              <td>{{ b.start_date.strftime('%d.%m.%Y') }} — {{ b.end_date.strftime('%d.%m.%Y') }}</td>
+              <td>{{ b.days }}</td>
+              <td><b>{{ b.total_price }} сом</b></td>
+              <td>
+                {% if b.status == 'active' %}<span class="badge bg-success">Активна</span>
+                {% elif b.status == 'cancelled' %}<span class="badge bg-secondary">Отменена</span>
+                {% else %}<span class="badge bg-info">Завершена</span>{% endif %}
+              </td>
+              <td>
+                {% if b.status == 'active' %}
+                  <form method="post" action="{{ url_for('views.cancel_booking', bid=b.id) }}" onsubmit="return confirm('Отменить бронь?')">
+                    <button class="btn btn-sm btn-outline-danger">Отменить</button>
+                  </form>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info">У вас пока нет броней. <a href="{{ url_for('views.catalog', vtype='car') }}">Перейти к каталогу</a></div>
+  {% endif %}
+</div>
+{% endblock %}
